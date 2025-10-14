@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration debug="true" scan="true">
+
+    <appender name="SPLUNK" class="com.splunk.logging.HttpEventCollectorLogbackAppender">
+        <!-- Splunk HEC URL -->
+        <url>https://localhost:8088</url>
+
+
+        <!-- Token generated from HEC -->
+        <token>dev-hec-token-123</token>
+
+        <!-- Optional: channel name -->
+        <channel>springboot-aop-logs</channel>
+
+        <!-- SSL verification -->
+        <disableCertificateValidation>true</disableCertificateValidation>
+
+        <!-- Event Metadata -->
+        <index>main</index>
+        <source>spring-boot-app</source>
+
+        <!-- Batch configuration -->
+        <batch_size_count>10</batch_size_count>
+        <batch_interval>2000</batch_interval>
+
+        <!-- Send structured JSON -->
+        <layout class="ch.qos.logback.classic.PatternLayout">
+            <pattern>{"time":"%d{yyyy-MM-dd'T'HH:mm:ss.SSSZ}","level":"%p","logger":"%c","message":"%m","thread":"%t"}%n</pattern>
+        </layout>
+    </appender>
+
+    <!-- Local console for development -->
+    <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder>
+            <pattern>%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n</pattern>
+        </encoder>
+    </appender>
+
+    <!-- Root logger -->
+    <root level="INFO">
+        <appender-ref ref="CONSOLE"/>
+        <appender-ref ref="SPLUNK"/>
+    </root>
+</configuration>

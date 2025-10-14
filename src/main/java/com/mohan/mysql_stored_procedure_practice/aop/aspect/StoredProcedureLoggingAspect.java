@@ -2,7 +2,9 @@ package com.mohan.mysql_stored_procedure_practice.aop.aspect;
 
 import com.mohan.mysql_stored_procedure_practice.aop.LogStoredProcedure;
 import lombok.extern.slf4j.Slf4j;
+import org.aspectj.lang.JoinPoint;
 import org.aspectj.lang.ProceedingJoinPoint;
+import org.aspectj.lang.annotation.AfterThrowing;
 import org.aspectj.lang.annotation.Around;
 import org.aspectj.lang.annotation.Aspect;
 import org.aspectj.lang.reflect.MethodSignature;
@@ -42,4 +44,5 @@ public class StoredProcedureLoggingAspect {
             throw ex;
         }
     }
+
 }

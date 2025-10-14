@@ -3,10 +3,15 @@ package com.mohan.mysql_stored_procedure_practice.controller;
 import com.mohan.mysql_stored_procedure_practice.model.ApiResponse;
 import com.mohan.mysql_stored_procedure_practice.model.ProductDTO;
 import com.mohan.mysql_stored_procedure_practice.service.ProductService;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.media.Schema;
+import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import io.swagger.v3.oas.annotations.responses.*;
 
 import java.math.BigDecimal;
 import java.time.Instant;

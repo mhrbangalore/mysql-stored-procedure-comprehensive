@@ -1,7 +1,9 @@
 package com.mohan.mysql_stored_procedure_practice.aop.aspect;
 
 import lombok.extern.slf4j.Slf4j;
+import org.aspectj.lang.JoinPoint;
 import org.aspectj.lang.ProceedingJoinPoint;
+import org.aspectj.lang.annotation.AfterThrowing;
 import org.aspectj.lang.annotation.Around;
 import org.aspectj.lang.annotation.Aspect;
 import org.aspectj.lang.reflect.MethodSignature;
@@ -33,7 +35,7 @@ public class ServiceMethodLoggingAspect {
         } catch (Exception ex) {
             long duration = System.currentTimeMillis() - startTime;
             log.error("❌ Exception in method '{}.{}' after {} ms: {}",
-                    className, methodName, duration, ex.getMessage(), ex);
+                    className, methodName, duration, ex.getMessage());
             throw ex;
         }
     }

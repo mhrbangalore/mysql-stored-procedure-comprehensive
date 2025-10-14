@@ -1,0 +1,13 @@
+#spring:
+#  web:
+#    resources:
+#      static-locations: classpath:/static/
+#      add-mappings: true
+
+#springdoc:
+#  api-docs:
+#    enabled: false
+#  swagger-ui:
+#    url: /docs/openapi-products.yaml
+#    disable-swagger-default-url: true
+
