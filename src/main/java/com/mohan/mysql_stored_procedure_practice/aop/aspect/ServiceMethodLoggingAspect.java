@@ -35,7 +35,7 @@ public class ServiceMethodLoggingAspect {
         } catch (Exception ex) {
             long duration = System.currentTimeMillis() - startTime;
             log.error("❌ Exception in method '{}.{}' after {} ms: {}",
-                    className, methodName, duration, ex.getMessage());
+                    className, methodName, duration, ex.getStackTrace());
             throw ex;
         }
     }
