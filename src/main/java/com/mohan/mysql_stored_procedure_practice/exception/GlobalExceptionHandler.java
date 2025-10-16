@@ -53,7 +53,7 @@ public class GlobalExceptionHandler {
         ProblemDetail problemDetail = ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST,
                 ex.getMessage());
         problemDetail.setProperty("traceId", traceId);
-        return ResponseEntity.internalServerError().body(
+        return ResponseEntity.badRequest().body(
                 new ApiResponse<>("SQL Error encountered", problemDetail,
                         Instant.now(), HttpStatus.BAD_REQUEST.value())
         );
@@ -67,7 +67,7 @@ public class GlobalExceptionHandler {
         ProblemDetail problemDetail = ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST,
                 ex.getMostSpecificCause().toString());
         problemDetail.setProperty("traceId", traceId);
-        return ResponseEntity.internalServerError().body(
+        return ResponseEntity.badRequest().body(
                 new ApiResponse<>("SQL Error encountered", problemDetail,
                         Instant.now(), HttpStatus.BAD_REQUEST.value())
         );

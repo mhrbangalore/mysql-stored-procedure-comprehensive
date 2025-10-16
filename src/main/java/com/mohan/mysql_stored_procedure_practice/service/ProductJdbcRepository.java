@@ -1,6 +1,8 @@
 package com.mohan.mysql_stored_procedure_practice.service;
 
+import com.mohan.mysql_stored_procedure_practice.exception.ProductStockException;
 import com.mohan.mysql_stored_procedure_practice.model.ProductDTO;
+import org.springframework.dao.DataAccessException;
 import org.springframework.jdbc.core.*;
 import org.springframework.jdbc.core.namedparam.MapSqlParameterSource;
 import org.springframework.jdbc.core.simple.SimpleJdbcCall;
@@ -102,10 +104,16 @@ public class ProductJdbcRepository {
     }
 
     public Integer createRestockOrders(Integer threshold){
-        MapSqlParameterSource in = new MapSqlParameterSource().addValue("p_threshold", threshold);
-        Map<String, Object> out = createRestockOrdersProc.execute(in);
-        Object result = out.get("p_inserted");
-        return (result instanceof Number) ? ((Number) result).intValue() : 0;
+        try {
+            MapSqlParameterSource in = new MapSqlParameterSource().addValue("p_threshold", threshold);
+            Map<String, Object> out = createRestockOrdersProc.execute(in);
+            Object result = out.get("p_inserted");
+            return (result instanceof Number) ? ((Number) result).intValue() : 0;
+        } catch (DataAccessException exception){
+            String message = exception.getMostSpecificCause().toString();
+            int errorCode = parseErrorCode(message);
+            throw new ProductStockException(exception.getMessage(), errorCode);
+        }
     }
 
     public void reduceProductStock(Long productId, Integer quantity){
@@ -114,5 +122,13 @@ public class ProductJdbcRepository {
         inputParams.put("p_qty", quantity);
         MapSqlParameterSource in = new MapSqlParameterSource().addValues(inputParams);
         reduceProductStockProc.execute(in);
+    }
+
+    private int parseErrorCode(String message) {
+        // Example message: "Quantity must be greater than zero; errno: 1001"
+        if (message != null && message.matches(".*100\\d.*")) {
+            return Integer.parseInt(message.replaceAll(".*?(100\\d).*", "$1"));
+        }
+        return -1;
     }
 }
