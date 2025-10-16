@@ -29,4 +29,38 @@ BEGIN
     SELECT COUNT(*) INTO total_count FROM products WHERE price > min_price;
 END;
 
+DROP PROCEDURE IF EXISTS reduce_product_stock;
+
+CREATE PROCEDURE reduce_product_stock(IN p_product_id BIGINT, IN p_qty INT)
+BEGIN
+    DECLARE v_stock INT;
+    DECLARE v_message TEXT;
+
+    IF p_qty <= 0 THEN
+        SIGNAL SQLSTATE '45000'
+            SET MESSAGE_TEXT = 'Quantity must be greater than zero',
+                MYSQL_ERRNO = 1001;
+    END IF;
+
+    SELECT stock INTO v_stock FROM products WHERE id = p_product_id;
+    IF v_stock IS NULL THEN
+        SET v_message = CONCAT('Product ID ', p_product_id, ' not found');
+        SIGNAL SQLSTATE '45000'
+            SET MESSAGE_TEXT = v_message,
+                MYSQL_ERRNO = 1002;
+    END IF;
+
+    IF v_stock < p_qty THEN
+        SET v_message = CONCAT('Insufficient stock: only ', v_stock, ' left');
+        SIGNAL SQLSTATE '45000'
+            SET MESSAGE_TEXT = v_message,
+                MYSQL_ERRNO = 1003;
+    END IF;
+
+    UPDATE products
+    SET stock = stock - p_qty
+    WHERE id = p_product_id;
+END;
+
+
 
